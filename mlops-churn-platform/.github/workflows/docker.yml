@@ -1,0 +1,28 @@
+name: Docker Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Train artifact for image
+        run: |
+          pip install -r requirements.txt
+          python src/generate_data.py
+          python src/train.py
+          python src/evaluate.py
+
+      - name: Build image
+        run: docker build -t mlops-churn:${{ github.sha }} .

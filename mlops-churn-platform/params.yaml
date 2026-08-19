@@ -1,0 +1,13 @@
+data:
+  rows: 1500
+  random_state: 42
+
+training:
+  test_size: 0.20
+  random_state: 42
+  max_depth: 6
+  n_estimators: 150
+
+quality_gate:
+  min_accuracy: 0.70
+  min_f1: 0.65
